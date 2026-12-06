@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="reefGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#8b5cf6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coralCyan" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="coralPurple" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="110" fill="url(#reefGlow)"/>
+  <!-- Coral branches -->
+  <path d="M120 198 C120 165 110 140 94 118 C82 100 66 95 60 76 M94 118 C100 94 94 74 84 56" fill="none" stroke="url(#coralPurple)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 198 C124 162 138 138 154 114 C168 94 180 86 186 68 M154 114 C146 90 152 68 164 52" fill="none" stroke="url(#coralCyan)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 198 L120 112 C120 88 124 68 120 44" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round"/>
+  <!-- Planimeter boundary loop & two wheels -->
+  <rect x="64" y="84" width="112" height="72" rx="10" fill="#22d3ee" fill-opacity="0.1" stroke="#22d3ee" stroke-width="3" stroke-dasharray="7 5"/>
+  <line x1="64" y1="156" x2="112" y2="84" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="156" r="13" fill="#071e3d" stroke="#c084fc" stroke-width="4"/>
+  <circle cx="64" cy="156" r="5" fill="#e879f9"/>
+  <circle cx="112" cy="84" r="15" fill="#071e3d" stroke="#22d3ee" stroke-width="4"/>
+  <circle cx="112" cy="84" r="6" fill="#67e8f9"/>
+</svg>
