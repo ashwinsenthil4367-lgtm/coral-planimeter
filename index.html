@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORAL PLANIMETER — Bioluminescent Territory Puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Animated Underwater Backdrop -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div id="app-shell">
+    <!-- ==================== 1. MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="glass-card menu-card">
+        <div class="emblem-wrap">
+          <img src="assets/images/coral-emblem.svg" alt="Coral Planimeter Emblem" class="hero-emblem" />
+        </div>
+        <p class="eyebrow-tag">G0958 • ATOLL-CURRENT SURVEY NETWORK</p>
+        <h1 class="game-title">CORAL PLANIMETER</h1>
+        <p class="menu-subtitle">
+          Pilot the twin-wheel planimeter across glowing coral grids. Trace closed reef loops to capture exact territories while dodging calcifying tides and crumbling shelves.
+        </p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary btn-lg">
+            <span class="btn-icon">▶</span>
+            <span id="btn-play-label">Play Game</span>
+          </button>
+          <button id="btn-levels" class="btn btn-secondary">
+            <span class="btn-icon">◈</span>
+            <span>Level Selection</span>
+          </button>
+          <button id="btn-instructions" class="btn btn-secondary">
+            <span class="btn-icon">?</span>
+            <span>Instructions</span>
+          </button>
+        </div>
+
+        <div class="sound-panel" aria-label="Sound Settings">
+          <div class="sound-panel-info">
+            <span class="sound-dot" id="menu-sound-dot"></span>
+            <div>
+              <div class="sound-label">Ocean Audio &amp; SFX</div>
+              <div class="sound-sub" id="menu-sound-status">Sound: ON (Ambient &amp; Effects)</div>
+            </div>
+          </div>
+          <button id="btn-menu-sound" class="btn btn-toggle active" type="button" aria-pressed="true">
+            🔊 Sound ON
+          </button>
+        </div>
+
+        <div class="menu-footer-note">
+          4 Progressive Reef Levels • Keyboard &amp; Mouse Supported
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LEVEL SELECTION SCREEN ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="glass-card wide-card">
+        <header class="screen-header">
+          <button id="btn-levels-back" class="btn btn-ghost" type="button">← Main Menu</button>
+          <div class="screen-title-group">
+            <span class="eyebrow-tag">ATOLL SECTORS</span>
+            <h2>Level Selection</h2>
+          </div>
+          <button id="btn-levels-sound" class="btn btn-ghost sound-mini-btn" type="button">🔊 ON</button>
+        </header>
+
+        <div id="levels-grid" class="levels-grid">
+          <!-- Populated dynamically by game.js -->
+        </div>
+
+        <div class="levels-footer">
+          <button id="btn-reset-progress" class="btn btn-ghost btn-sm" type="button">Reset Saved Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INSTRUCTIONS SCREEN ==================== -->
+    <section id="screen-instructions" class="screen" aria-label="Instructions">
+      <div class="glass-card wide-card instructions-card">
+        <header class="screen-header">
+          <button id="btn-instructions-back" class="btn btn-ghost" type="button">← Back</button>
+          <div class="screen-title-group">
+            <span class="eyebrow-tag">SURVEY MANUAL</span>
+            <h2>How To Play</h2>
+          </div>
+          <button id="btn-inst-sound" class="btn btn-ghost sound-mini-btn" type="button">🔊 ON</button>
+        </header>
+
+        <div class="instructions-grid">
+          <article class="inst-box">
+            <h3>1. Twin-Wheel Planimeter</h3>
+            <p>
+              You control two linked boundary wheels: the cyan <strong>Lead Wheel</strong> and the violet <strong>Anchor Wheel</strong>. Moving across reef tiles lays a glowing bioluminescent boundary trail.
+            </p>
+          </article>
+          <article class="inst-box">
+            <h3>2. Trace &amp; Close Loops</h3>
+            <p>
+              Walk around an open reef area and connect back to your starting cell (or any earlier trail cell) to close the boundary. The enclosed interior cells illuminate automatically and show the exact cell count.
+            </p>
+          </article>
+          <article class="inst-box">
+            <h3>3. Exact Area Capture</h3>
+            <p>
+              Press <strong>Spacebar</strong> (or click <strong>Confirm Capture</strong>) once the loop is closed and the enclosed count matches the level target (<strong>8</strong>, <strong>15</strong>, <strong>24</strong>, or <strong>35</strong> cells).
+            </p>
+          </article>
+          <article class="inst-box">
+            <h3>4. Reef Hazards</h3>
+            <p>
+              <strong>Calcifying Tide Barriers</strong> (Levels 2–4) patrol along red-violet tracks—avoid touching them with either wheel. <strong>Unstable Tiles</strong> (Levels 3–4) collapse exactly <strong>2.0 seconds</strong> after stepping on them!
+            </p>
+          </article>
+        </div>
+
+        <div class="controls-legend">
+          <div class="control-pill"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+          <div class="control-pill"><kbd>Click</kbd> Move to Grid Cell</div>
+          <div class="control-pill"><kbd>Space</kbd> Confirm Boundary</div>
+          <div class="control-pill"><kbd>C</kbd> Clear Trace</div>
+          <div class="control-pill"><kbd>R</kbd> Restart Level</div>
+          <div class="control-pill"><kbd>ESC</kbd> Pause / Resume</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-bar" aria-label="Game Heads Up Display">
+        <div class="hud-brand">
+          <div class="hud-title-row">
+            <span class="hud-game-title">CORAL PLANIMETER</span>
+            <span class="hud-level-badge" id="hud-level-badge">LVL 1 • CORAL BEGINNINGS</span>
+          </div>
+          <div class="hud-progress" id="hud-progress" aria-label="Level Progress Indicator">
+            <!-- 4 level pips populated by game.js -->
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-pill">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="hud-score">0</span>
+          </div>
+          <div class="stat-pill stat-area" id="hud-area-pill">
+            <span class="stat-label">Enclosed / Target</span>
+            <span class="stat-value"><span id="hud-captured">0</span> / <span id="hud-target">8</span></span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Time</span>
+            <span class="stat-value" id="hud-time">UNTIMED</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Lives</span>
+            <span class="stat-value lives-row" id="hud-lives" aria-label="Lives remaining">♥♥♥</span>
+          </div>
+          <div class="stat-pill stat-status">
+            <span class="stat-label">Status</span>
+            <span class="stat-value status-text" id="hud-status">Ready</span>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-hud-sound" class="btn btn-hud" type="button" title="Toggle Sound">🔊</button>
+          <button id="btn-hud-pause" class="btn btn-hud" type="button" title="Pause (ESC)">⏸ Pause</button>
+          <button id="btn-hud-restart" class="btn btn-hud" type="button" title="Restart Level (R)">↻ Restart</button>
+          <button id="btn-hud-menu" class="btn btn-hud" type="button" title="Main Menu">☰ Menu</button>
+        </div>
+      </header>
+
+      <!-- Main Stage -->
+      <main class="game-stage">
+        <!-- Contextual tutorial / feedback banner -->
+        <div id="feedback-banner" class="feedback-banner info" role="status" aria-live="polite">
+          Trace a closed loop around 8 open reef cells, then press Space to capture!
+        </div>
+
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="game-canvas" aria-label="Coral Planimeter Game Grid"></canvas>
+        </div>
+
+        <!-- Bottom Action Bar & Touch Controls -->
+        <div class="action-bar">
+          <div class="action-buttons">
+            <button id="btn-capture" class="btn btn-capture" type="button">
+              ✦ Confirm Capture <span class="key-hint">(Space)</span>
+            </button>
+            <button id="btn-undo" class="btn btn-secondary btn-sm" type="button" title="Undo one step">
+              ↶ Undo Step
+            </button>
+            <button id="btn-clear-trace" class="btn btn-secondary btn-sm" type="button" title="Clear active trace (C)">
+              ✕ Clear Trace <span class="key-hint">(C)</span>
+            </button>
+          </div>
+
+          <div class="touch-dpad" aria-label="Directional Pad">
+            <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="Move Up">▲</button>
+            <div class="dpad-mid">
+              <button class="dpad-btn dpad-left" data-dir="left" type="button" aria-label="Move Left">◀</button>
+              <button class="dpad-btn dpad-down" data-dir="down" type="button" aria-label="Move Down">▼</button>
+              <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="Move Right">▶</button>
+            </div>
+          </div>
+
+          <div class="desktop-hints">
+            <span>Move: <kbd>Arrows</kbd> / <kbd>WASD</kbd> / <kbd>Click Cell</kbd></span>
+            <span>Capture: <kbd>Space</kbd></span>
+            <span>Restart: <kbd>R</kbd></span>
+            <span>Pause: <kbd>ESC</kbd></span>
+          </div>
+        </div>
+      </main>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+        <div class="glass-card modal-card">
+          <span class="eyebrow-tag">SYSTEM SUSPENDED</span>
+          <h2>Game Paused</h2>
+          <p class="modal-desc">Currents stabilized. Resume your reef survey when ready.</p>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">▶ Resume (ESC)</button>
+            <button id="btn-pause-restart" class="btn btn-secondary" type="button">↻ Restart Level (R)</button>
+            <button id="btn-pause-sound" class="btn btn-secondary" type="button">🔊 Sound: ON</button>
+            <button id="btn-pause-levels" class="btn btn-ghost" type="button">◈ Level Selection</button>
+            <button id="btn-pause-menu" class="btn btn-ghost" type="button">← Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LEVEL COMPLETED SCREEN ==================== -->
+    <section id="screen-complete" class="screen" aria-label="Level Completed">
+      <div class="glass-card modal-card celebration-card">
+        <div class="victory-badge">✦ SECTOR SECURED ✦</div>
+        <h2 id="complete-title">Level 1 Completed!</h2>
+        <p id="complete-subtitle" class="modal-desc">Bioluminescent territory stabilized with exact precision.</p>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-label">Captured Area</span>
+            <span class="summary-value" id="complete-area">8 / 8 cells</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Level Score</span>
+            <span class="summary-value" id="complete-score">1250</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Total Score</span>
+            <span class="summary-value" id="complete-total-score">1250</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Status</span>
+            <span class="summary-value text-emerald" id="complete-unlock-msg">Level 2 Unlocked!</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary btn-lg" type="button">Next Level →</button>
+          <button id="btn-complete-replay" class="btn btn-secondary" type="button">↻ Replay Level</button>
+          <button id="btn-complete-levels" class="btn btn-ghost" type="button">◈ Level Selection</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. GAME OVER SCREEN ==================== -->
+    <section id="screen-gameover" class="screen" aria-label="Game Over">
+      <div class="glass-card modal-card gameover-card">
+        <div class="danger-badge">⚠ PLANIMETER LOST</div>
+        <h2>Survey Failed</h2>
+        <p id="gameover-reason" class="modal-desc">Your planimeter network lost integrity in the tidal current.</p>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-label">Level</span>
+            <span class="summary-value" id="gameover-level">Level 2</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Current Score</span>
+            <span class="summary-value" id="gameover-score">0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary btn-lg" type="button">↻ Retry Level</button>
+          <button id="btn-gameover-levels" class="btn btn-secondary" type="button">◈ Level Selection</button>
+          <button id="btn-gameover-menu" class="btn btn-ghost" type="button">← Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. FINAL VICTORY SCREEN ==================== -->
+    <section id="screen-victory" class="screen" aria-label="Final Victory">
+      <div class="glass-card modal-card master-card">
+        <div class="master-crown">👑</div>
+        <div class="victory-badge master-badge">FINAL REEF MASTER</div>
+        <h2 class="master-title">CORAL PLANIMETER MASTER</h2>
+        <p class="modal-desc">
+          Extraordinary precision! You surveyed all four bioluminescent reef sanctuaries, outmaneuvered calcifying tide barriers, and conquered the crumbling atoll.
+        </p>
+
+        <div class="master-total-box">
+          <span class="summary-label">FINAL CUMULATIVE SCORE</span>
+          <span class="master-score" id="victory-total-score">0</span>
+        </div>
+
+        <div id="victory-levels-summary" class="victory-levels-summary">
+          <!-- 4 completed level badges populated dynamically -->
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-play-again" class="btn btn-primary btn-lg" type="button">✦ Play Again</button>
+          <button id="btn-victory-levels" class="btn btn-secondary" type="button">◈ Level Selection</button>
+          <button id="btn-victory-menu" class="btn btn-ghost" type="button">← Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
