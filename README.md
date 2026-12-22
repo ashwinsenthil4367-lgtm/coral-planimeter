@@ -194,3 +194,13 @@ of measurement results.
 - User-friendly interface.
 - Easy-to-understand controls.
 - Organized project structure.
+
+## Project Maintenance
+
+The Coral Planimeter project is maintained
+with an organized documentation structure.
+
+- Keep project files organized.
+- Review documentation regularly.
+- Maintain clear project descriptions.
+- Check updates before committing changes.
