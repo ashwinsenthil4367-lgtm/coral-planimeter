@@ -71,3 +71,11 @@ to select regions and view the calculated results.
 
 The controls are designed to make the measurement
 process simple and understandable.
+
+## Measurement Interface Guidelines
+
+- Keep measurement instructions clear.
+- Provide understandable control labels.
+- Make measurement results easy to read.
+- Maintain a consistent interface layout.
+- Ensure user interactions are easy to follow.
