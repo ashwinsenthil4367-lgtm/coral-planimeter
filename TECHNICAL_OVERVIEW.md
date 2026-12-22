@@ -128,3 +128,15 @@ The game is designed for modern web browsers that support:
 ## 11. Conclusion
 
 The technical architecture combines canvas rendering, grid-based movement, territory evaluation, animated environmental effects and browser-based progress storage to deliver the Coral Planimeter puzzle experience.
+
+## Application Architecture
+
+The application is organized into separate
+components for better maintainability.
+
+- HTML provides the application structure.
+- CSS manages the visual presentation.
+- JavaScript handles application interactions.
+- Assets contain supporting visual resources.
+
+This structure helps keep the project organized.
