@@ -79,3 +79,13 @@ process simple and understandable.
 - Make measurement results easy to read.
 - Maintain a consistent interface layout.
 - Ensure user interactions are easy to follow.
+
+## Interface Usability
+
+The measurement interface should remain
+simple and easy to understand.
+
+- Use clear labels for controls.
+- Keep instructions easy to follow.
+- Present measurement information clearly.
+- Maintain consistent interface elements.
