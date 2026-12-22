@@ -116,3 +116,15 @@ Successfully complete all four levels by capturing the exact target area in each
 Each level develops the player's precision, movement planning, obstacle avoidance and territory-tracing skills.
 
 **Explore the Reef. Trace the Territory. Master the Planimeter! 🪸**
+
+## Measurement Scenarios
+
+The application can be used to explore
+different area measurement scenarios.
+
+- Select a region for measurement.
+- Define the required measurement boundary.
+- Perform the area calculation.
+- Review the resulting measurement.
+
+These steps describe the general measurement workflow.
