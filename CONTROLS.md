@@ -60,3 +60,14 @@ The game provides an on-screen directional pad.
 ---
 
 **Master the Controls. Trace Carefully. Capture Precisely! 🪸**
+
+## User Interaction Guide
+
+The application provides controls to support
+the area measurement process.
+
+Users can interact with the measurement interface
+to select regions and view the calculated results.
+
+The controls are designed to make the measurement
+process simple and understandable.
