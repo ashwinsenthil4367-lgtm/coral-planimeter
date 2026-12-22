@@ -106,3 +106,12 @@ the calculated area results.
 
 The interface is designed to make
 area measurement straightforward.
+
+## Measurement Result Presentation
+
+The application presents measurement results
+in a clear and organized format.
+
+Users can review the calculated area and
+understand the measurement output through
+the application interface.
