@@ -150,3 +150,12 @@ The project follows an organized code structure.
 - Organize related functionality together.
 - Review code changes before committing.
 - Maintain clear technical documentation.
+
+## Project Structure and Organization
+
+The project uses an organized structure to
+keep its source files easy to understand.
+
+Related resources and documentation are
+maintained separately for easier updates
+and future maintenance.
