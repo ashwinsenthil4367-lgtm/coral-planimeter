@@ -140,3 +140,13 @@ components for better maintainability.
 - Assets contain supporting visual resources.
 
 This structure helps keep the project organized.
+
+## Code Maintainability
+
+The project follows an organized code structure.
+
+- Keep code readable and consistent.
+- Use meaningful variable and function names.
+- Organize related functionality together.
+- Review code changes before committing.
+- Maintain clear technical documentation.
