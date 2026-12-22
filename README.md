@@ -186,3 +186,11 @@ interactive area measurement experience.
 The project focuses on accurate measurements,
 a user-friendly interface, and clear presentation
 of measurement results.
+
+## Key Features
+
+- Interactive area measurement.
+- Clear measurement results.
+- User-friendly interface.
+- Easy-to-understand controls.
+- Organized project structure.
