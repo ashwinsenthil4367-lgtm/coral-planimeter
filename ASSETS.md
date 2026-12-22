@@ -69,3 +69,12 @@ This organization helps maintain portability when the project is moved between c
 The image and audio assets contribute to the visual identity and underwater atmosphere of Coral Planimeter while supporting its interactive gameplay experience.
 
 **Explore the Reef. Experience the Sound. Master the Planimeter! 🪸**
+
+## Asset Organization
+
+Project assets are organized to keep the
+application files easy to maintain.
+
+- Images and visual resources are stored separately.
+- Asset files support the application interface.
+- Organized resources improve project maintenance.
