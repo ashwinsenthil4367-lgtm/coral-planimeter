@@ -78,3 +78,11 @@ application files easy to maintain.
 - Images and visual resources are stored separately.
 - Asset files support the application interface.
 - Organized resources improve project maintenance.
+
+## Asset Management
+
+- Keep asset files properly organized.
+- Use descriptive file names.
+- Avoid unnecessary duplicate assets.
+- Review asset references when updating the project.
+- Maintain consistency in resource organization.
