@@ -177,3 +177,12 @@ KPR College of Arts Science and Research
 ---
 
 ### Explore the Reef. Trace the Territory. Master the Planimeter! 🪸
+
+## Project Overview
+
+Coral Planimeter is designed to provide an
+interactive area measurement experience.
+
+The project focuses on accurate measurements,
+a user-friendly interface, and clear presentation
+of measurement results.
