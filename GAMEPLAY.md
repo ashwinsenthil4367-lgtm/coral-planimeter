@@ -94,3 +94,15 @@ The game uses browser Local Storage to save player progress, completed levels, b
 Complete all four levels by successfully capturing their required target areas.
 
 **Explore the Reef. Trace the Territory. Master the Planimeter! 🪸**
+
+## Application Usage
+
+The application provides an interactive environment
+for performing planimeter measurements.
+
+Users can follow the measurement workflow,
+interact with the interface, and review
+the calculated area results.
+
+The interface is designed to make
+area measurement straightforward.
